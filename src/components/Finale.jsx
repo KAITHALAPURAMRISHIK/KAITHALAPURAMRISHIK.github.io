@@ -11,6 +11,36 @@ const CHIP_COLS_WIDE = 6
 const CHIP_COLS_NARROW = 3
 const NARROW = 600
 const COPY_RESET = 1800
+const NEXT_CHAPTER = 'Chapter ten'
+const NEXT_TITLE = 'More chapters coming soon'
+const NEXT_BODY = 'New projects, new maps, new problems. Check back soon.'
+const DOT_COUNT = 3
+const DOT_STAGGER = 0.2
+const TRAIL_PATH = 'M0 30 C 120 0, 220 60, 340 30 S 560 0, 700 30'
+
+const ToBeContinued = () => (
+  <motion.div className="tbc" initial="hide" whileInView="show" viewport={{ once: true, amount: 0.4 }}>
+    <svg className="trail" viewBox="0 0 700 60" preserveAspectRatio="none" aria-hidden="true">
+      <motion.path d={TRAIL_PATH} fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="6 8" variants={{ hide: { pathLength: 0 }, show: { pathLength: 1 } }} transition={{ duration: 1.6, ease: 'easeInOut' }} />
+    </svg>
+    <motion.div className="tbc-pin" variants={{ hide: { scale: 0 }, show: { scale: 1 } }} transition={{ type: 'spring', stiffness: 300, damping: 12, delay: 1.4 }}>
+      <motion.i animate={{ scale: [1, 2.4], opacity: [0.7, 0] }} transition={{ duration: 1.6, repeat: Infinity, ease: 'easeOut' }} />
+    </motion.div>
+    <motion.div variants={{ hide: { opacity: 0, y: 30 }, show: { opacity: 1, y: 0 } }} transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.3 }}>
+      <div className="kicker" style={{ color: '#fff' }}>{NEXT_CHAPTER} · Loading</div>
+      <h3>
+        {NEXT_TITLE}
+        <span className="dots" aria-hidden="true">
+          {Array.from({ length: DOT_COUNT }, (_, i) => (
+            <motion.b key={i} animate={{ opacity: [0.2, 1, 0.2] }} transition={{ duration: 1.2, repeat: Infinity, delay: i * DOT_STAGGER }}>.</motion.b>
+          ))}
+        </span>
+      </h3>
+      <p>{NEXT_BODY}</p>
+    </motion.div>
+  </motion.div>
+)
+
 
 export const OffClock = () => {
   const [ref, progress] = useScene()
@@ -131,6 +161,7 @@ export const Contact = () => {
         <Magnetic className="wbtn ghost" href={profile.linkedin}>LinkedIn</Magnetic>
         <Magnetic className="wbtn ghost" href={profile.github}>GitHub</Magnetic>
       </motion.div>
+      <ToBeContinued />
       <footer>
         <span>© {profile.year} {profile.name}</span>
         <span>{profile.place} · {profile.coords}</span>

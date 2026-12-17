@@ -165,7 +165,14 @@ p{margin:0}
 .wbtn{min-height:52px;padding:0 24px;border-radius:999px;border:1.5px solid #fff;background:#fff;color:#1d4ed8;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .wbtn.ghost{background:transparent;color:#fff}
 .out{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12vh;font-size:14px;opacity:.85}
+.tbc{position:relative;margin-top:14vh;padding-top:70px;border-top:1px solid rgba(255,255,255,.25)}
+.tbc .trail{position:absolute;left:0;right:0;top:-30px;width:100%;height:60px;color:rgba(255,255,255,.7);overflow:visible}
+.tbc-pin{position:absolute;right:0;top:-8px;width:16px;height:16px;border-radius:50%;background:#fff}
+.tbc-pin i{position:absolute;inset:0;border-radius:50%;border:2px solid #fff}
+.tbc h3{font-size:clamp(36px,6vw,80px);margin-top:14px}
+.tbc .dots b{display:inline-block}
+.tbc p{font-size:clamp(17px,1.6vw,20px);margin-top:14px;opacity:.9;max-width:48ch}
+footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10vh;font-size:14px;opacity:.85}
 footer button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;cursor:pointer}
 
 .cursor{position:fixed;left:0;top:0;z-index:90;pointer-events:none;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;mix-blend-mode:difference;display:grid;place-items:center}
